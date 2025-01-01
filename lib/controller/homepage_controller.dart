@@ -16,9 +16,11 @@ import 'package:get/get.dart';
 abstract class HomePageController extends GetxController {
   goToStoresSreen(String categoryName, int categoryId);
   changePage(int currentpage);
+  Search();
 }
 
 class HomePageControllerImp extends HomePageController {
+  bool isSearch=false;
   int indexPage = 0;
   List<Map<String, dynamic>> categories = [];
   List<Widget> listpage = [
@@ -27,7 +29,16 @@ class HomePageControllerImp extends HomePageController {
     const ProfileScreen(),
     const Favorit(),
   ];
-
+  CeackSearch(String val) {
+    if (val.isEmpty) {
+      isSearch=false;
+    }
+    update(); 
+  }
+  OnSearchProducts(){
+    isSearch=true;
+    update();
+  }
   @override
   goToStoresSreen(String categoryName, int categoryId) {
     Get.toNamed(
@@ -53,5 +64,10 @@ class HomePageControllerImp extends HomePageController {
   changePage(int currentpage) {
     indexPage = currentpage;
     update();
+  }
+  
+  @override
+  Search() {
+   
   }
 }

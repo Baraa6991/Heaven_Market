@@ -45,22 +45,46 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(
               height: 40,
             ),
-            Text(
-              "Name",
-              style: Theme.of(context).textTheme.headline1,
-            ),
+            Obx(() {
+              // عرض الاسم الكامل
+              return Text(
+                contollerImp.fullName.value.isNotEmpty
+                    ? contollerImp.fullName.value
+                    : 'Name',
+                style: Theme.of(context).textTheme.headline1,
+              );
+            }),
             SizedBox(
               height: 20,
             ),
-            Text(
-              "hestory of create account",
-              style: Theme.of(context).textTheme.bodyText1,
-            ),
+            Obx(() {
+              return Text(
+                contollerImp.accountCreationDate.value.isNotEmpty
+                    ? 'Account created on: ${contollerImp.accountCreationDate.value}'
+                    : 'History of creating account',
+                style: Theme.of(context).textTheme.bodyText1,
+              );
+            }),
             SizedBox(
               height: 40,
             ),
             LogInButton(
-              () {},
+              () {
+                Get.defaultDialog(
+                  title: "Confirm Logout",
+                  middleText: "Are you sure you want to logout?",
+                  textCancel: "Cancel",
+                  textConfirm: "OK",
+                  confirmTextColor: Colors.blue,
+                  onConfirm: () {
+                    Get.back(); 
+                    contollerImp.LogOut();
+                  },
+                  onCancel: () {
+                    Get.back(); 
+                  },
+                );
+              },
               title: "LogOut",
               color: Colors.orange,
             ),

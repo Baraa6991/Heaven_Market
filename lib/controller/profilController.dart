@@ -15,11 +15,13 @@ abstract class ProfilContoller extends GetxController{
 }
 class ProfilContollerImp extends ProfilContoller {
   RxString userProfileImage = ''.obs;
+  RxString fullName = ''.obs; // المتغير الجديد للاسم الكامل
+   RxString accountCreationDate = ''.obs; // متغير لتاريخ إنشاء الحساب
 
  @override  
 Future<void> ProfilePhotoAndHistory() async {  
   try {  
-    final response = await Network.postData(url: Urls.profile);   
+    final response = await Network.postData(url: Urls.getImageUrl('me'));   
     if (response.statusCode == 200) {  
       final data = response.data['data'];  
       // تحقق إذا كانت البيانات تحتوي على المعلومات المطلوبة  
@@ -30,9 +32,12 @@ Future<void> ProfilePhotoAndHistory() async {
             : ''; // إذا لم توجد صورة، القيمة فارغة  
 
         // هنا تحتاج إلى تخزين اسم المستخدم مثلاً  
-        String userName = data['name'] ?? "Unknown User"; // تأكد من وجود مفتاح "name"  
-        print("User Name: $userName"); // يمكنك استخدامه في واجهة المستخدم  
-        // تحديث حالة الواجهة لعرض الاسم إذا لزم الأمر  
+        String firstName = data['first_name'] ?? '';
+          String lastName = data['last_name'] ?? '';
+          fullName.value = '$firstName $lastName'; // دمج الاسم الأول والأخير
+
+          String creationDate = data['created_at'] ?? '';
+          accountCreationDate.value = creationDate; // 
       }  
     } else {  
       Get.snackbar('Error', 'Failed to load profile');  
@@ -45,8 +50,27 @@ Future<void> ProfilePhotoAndHistory() async {
   }  
 }  
   @override
-  LogOut() {}
-
+  Future<void> LogOut() async {
+    try {
+      final response = await Network.postData(url: Urls.logout); // استدعاء واجهة API
+      if (response.statusCode == 200) {
+        final data = response.data;
+        if (data['successful'] == true) {
+          Get.snackbar('Success', data['message']); // رسالة نجاح
+          Get.offAllNamed(Approute.login); // إعادة توجيه المستخدم إلى صفحة تسجيل الدخول
+        } else {
+          Get.snackbar('Error', 'Logout failed');
+        }
+      } else {
+        Get.snackbar('Error', 'Failed to logout');
+      }
+    } on DioException catch (e) {
+      final errorMessage = exceptionsHandle(error: e);
+      Get.snackbar('Error', errorMessage);
+    } catch (e) {
+      Get.snackbar('Error', 'An unexpected error occurred');
+    }
+  }
   @override
   ChengeLang() {}
 

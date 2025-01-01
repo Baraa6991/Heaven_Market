@@ -7,10 +7,14 @@ class Urls {
   static String login = '$auth/login';
   static String register = '$auth/register';
   static String home = '$auth/categories';
-  static String profile = '$auth/me';
+  static String logout = '$auth/logout';
   static String getImageUrl(String imagePath) {
-    return "$auth/$imagePath";
+  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+    return imagePath; // إذا كان الرابط كاملًا، أعِدْه كما هو
   }
+  return "$auth/$imagePath"; // إذا لم يكن كاملًا، أضف المسار الأساسي
+}
+
 
   static String getStoresByCategory(int categoryId) {
     return '$auth/categories/$categoryId/stores';
