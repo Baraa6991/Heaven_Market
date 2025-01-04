@@ -18,15 +18,18 @@ class DiscribtionControllerImp extends DiscribtionController {
   var productPrice = ''.obs;
 
   @override
-  Future<void> fetchProductDetails(int categoryId, int storeId, int productId) async {
+  Future<void> fetchProductDetails(
+      int categoryId, int storeId, int productId) async {
     try {
       dio.Response response = await Network.getData(
         url: Urls.getDicikrebtionByProducts(categoryId, storeId, productId),
       );
 
       if (response.statusCode == 200) {
-        productDescription.value = response.data['data']['description'] ?? 'No description available';
-        productPrice.value = (double.tryParse(response.data['data']['price']) ?? 0.0).toString();
+        productDescription.value =
+            response.data['data']['description'] ?? 'No description available';
+        productPrice.value =
+            (double.tryParse(response.data['data']['price']) ?? 0.0).toString();
       } else {
         errorMessage.value = 'فشل في جلب تفاصيل المنتج. حاول مرة أخرى.';
       }
@@ -39,4 +42,3 @@ class DiscribtionControllerImp extends DiscribtionController {
     }
   }
 }
-

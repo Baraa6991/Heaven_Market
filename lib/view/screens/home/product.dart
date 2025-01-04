@@ -27,12 +27,13 @@ class Product extends StatelessWidget {
     return InkWell(
       onTap: () {
         productsControllerImp.goToDiscribtion(
-            productName: productName,
-            productImage: productImage,
-            categoryId: categoryId,
-            storeId: storeId,
-            productId: productId,
-            storeName: storeName);
+          productName: productName,
+          productImage: productImage,
+          categoryId: categoryId,
+          storeId: storeId,
+          productId: productId,
+          storeName: storeName,
+        );
       },
       child: Container(
         height: 220,

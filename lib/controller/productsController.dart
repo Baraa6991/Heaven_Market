@@ -29,7 +29,6 @@ class ProductsControllerImp extends ProductsController {
     required int productId,
     required String storeName,
   }) {
-    
     Get.toNamed(
       Approute.discribtion,
       arguments: {
@@ -38,7 +37,7 @@ class ProductsControllerImp extends ProductsController {
         'categoryId': categoryId,
         'storeId': storeId,
         'productId': productId,
-        'storeName':storeName,
+        'storeName': storeName,
       },
     );
   }

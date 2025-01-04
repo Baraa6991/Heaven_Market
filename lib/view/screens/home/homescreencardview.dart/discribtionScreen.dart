@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, use_key_in_widget_constructors, prefer_const_constructors, file_names
 
+import 'package:delivery_app/controller/cardController.dart';
 import 'package:delivery_app/controller/discribtionController.dart';
 import 'package:delivery_app/core/constant/image.dart';
 import 'package:delivery_app/view/wedgets/floatingActionButtonPositioned.dart';
@@ -17,14 +18,13 @@ class Discribtion extends StatelessWidget {
     final int productId = arguments?['productId'] ?? 0;
     final int categoryId = arguments?['categoryId'] ?? 1;
     final int storeId = arguments?['storeId'] ?? 3;
-    
+   
 
     DiscribtionControllerImp controllerImp =
         Get.put(DiscribtionControllerImp());
 
     // تم تعديل هنا لتكون القيم متغيرة وليست ثابتة
     controllerImp.fetchProductDetails(categoryId, storeId, productId);
-    print(Get.arguments);
 
     return Scaffold(
       floatingActionButton: Stack(
@@ -41,7 +41,17 @@ class Discribtion extends StatelessWidget {
             right: 90,
             color: Colors.blue,
             iconData: Icons.shopping_basket_outlined,
-            onPressed: () {},
+            onPressed: () {
+              final cardController = Get.put(CardControllerControllerImp());
+              cardController.AddToCard(
+                quantity: 1,
+                storeId: storeId,
+                productId: productId,
+                productName: productName,
+                productImage: productImage,
+                produtprise: double.tryParse(controllerImp.productPrice.value) ?? 0.0
+              );
+            },
           ),
         ],
       ),
@@ -67,8 +77,9 @@ class Discribtion extends StatelessWidget {
               height: 300,
               width: double.infinity,
               fit: BoxFit.cover,
-            ),SizedBox(height: 20),
-             Text(
+            ),
+            SizedBox(height: 20),
+            Text(
               productName,
               style: Theme.of(context).textTheme.headline1,
               textAlign: TextAlign.center,
@@ -82,12 +93,12 @@ class Discribtion extends StatelessWidget {
             Obx(() {
               if (controllerImp.isLoading.value) {
                 return Center(
-            child: Lottie.asset(ImageAssets.loading, width: 250, height: 250));
+                    child: Lottie.asset(ImageAssets.loading,
+                        width: 250, height: 250));
               }
 
               if (controllerImp.errorMessage.isNotEmpty) {
-                return Text(controllerImp
-                    .errorMessage.value);
+                return Text(controllerImp.errorMessage.value);
               }
 
               return SingleChildScrollView(
@@ -100,7 +111,7 @@ class Discribtion extends StatelessWidget {
                     ),
                     SizedBox(height: 20),
                     Text(
-                      "Prise: \$${controllerImp.productPrice.value}", 
+                      "Prise: \$${controllerImp.productPrice.value}",
                       style: TextStyle(fontSize: 30, color: Colors.green),
                     ),
                   ],

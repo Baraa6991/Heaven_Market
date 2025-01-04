@@ -15,6 +15,8 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
   final int? categoryId = Get.arguments?['categoryId'];
   final int? storeId = Get.arguments?['storeId'];
   final int? productId = Get.arguments?['productId'];
+ 
+
 
   @override
   Widget build(BuildContext context) {
@@ -103,15 +105,17 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
                     storeId: storeId as int,
                     productId: product['productId'],
                     storeName: storeName,
+                  
                   );
                 },
                 child: Product(
                   productName: product['name'],
                   productImage: product['image'],
-                  categoryId: categoryId as int ,
+                  categoryId: categoryId as int,
                   storeId: storeId as int,
                   productId: product['id'],
                   storeName: storeName,
+                  
                 ),
               );
             },
