@@ -345,7 +345,7 @@ class CardControllerControllerImp extends CardController {
   void updateTotalPrice() {
     totalPrice.value = cartItems.fold(
       0.0,
-      (sum, item) => sum + (item['total_price'] ?? 0.0), 
+      (sum, item) => sum + (item['total_price'] ?? 0.0),
     );
   }
 
@@ -451,40 +451,39 @@ class CardControllerControllerImp extends CardController {
   }
 
   Future<void> fetchOldReceipts() async {
-  try {
-    isLoading.value = true;
-    final response = await Network.getData(url: '${Urls.auth}/orders');
-    print("Response Data: ${response.data}");
-    if (response.statusCode == 200 && response.data['successful']) {
-      final fetchedOrders = response.data['data']['orders'] as List;
-      orders.value = fetchedOrders.map((order) {
-        return {
-          "id": order['id'],
-          "total_price": order['total_price'].toString(),
-          "cart_items": List<Map<String, dynamic>>.from(order['cart_items']),
-        };
-      }).toList();
-      print("Orders fetched: ${orders.value}");
-    } else {
+    try {
+      isLoading.value = true;
+      final response = await Network.getData(url: '${Urls.auth}/orders');
+      print("Response Data: ${response.data}");
+      if (response.statusCode == 200 && response.data['successful']) {
+        final fetchedOrders = response.data['data']['orders'] as List;
+        orders.value = fetchedOrders.map((order) {
+          return {
+            "id": order['id'],
+            "total_price": order['total_price'].toString(),
+            "cart_items": List<Map<String, dynamic>>.from(order['cart_items']),
+          };
+        }).toList();
+      } else {
+        Get.snackbar(
+          "Error",
+          response.data['message'] ?? "Failed to fetch orders.",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    } catch (error) {
+      print("Error: $error");
       Get.snackbar(
         "Error",
-        response.data['message'] ?? "Failed to fetch orders.",
+        "An error occurred: ${error.toString()}",
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
+    } finally {
+      isLoading.value = false;
     }
-  } catch (error) {
-    print("Error: $error");
-    Get.snackbar(
-      "Error",
-      "An error occurred: ${error.toString()}",
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.red,
-      colorText: Colors.white,
-    );
-  } finally {
-    isLoading.value = false;
   }
-}
 }

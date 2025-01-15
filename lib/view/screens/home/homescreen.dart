@@ -45,8 +45,8 @@ class HomeScreec extends StatelessWidget {
                     onPressed: () {
                       controller.changePage(3);
                     },
-                    text: "Favorite",
-                    iconData: Icons.star_outline,
+                    text: "Searsh",
+                    iconData: Icons.search_outlined,
                     activeButton: controller.indexPage == 3 ? true : false,
                   ),
                 ],

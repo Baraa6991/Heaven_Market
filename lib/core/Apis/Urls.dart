@@ -30,6 +30,9 @@ class Urls {
 
   static String getDicikrebtionByProducts(
       int categoryId, int storeId, int productId) {
+        
     return '$auth/categories/$categoryId/stores/$storeId/products/$productId';
+    
+
   }
 }

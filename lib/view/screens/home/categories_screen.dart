@@ -30,7 +30,7 @@ class CategoriesScreen extends StatelessWidget {
           );
         } else {
           return Container(
-            height: 400,
+            height: 450,
             child: GridView.builder(
               padding: EdgeInsets.all(10),
               itemCount: controller.categories.length,

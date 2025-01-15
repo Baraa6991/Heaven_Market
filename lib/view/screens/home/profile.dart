@@ -1,4 +1,4 @@
-// ignore_for_file: deprecated_member_use, prefer_const_constructors
+// ignore_for_file: deprecated_member_use, prefer_const_constructors, sized_box_for_whitespace
 
 import 'dart:io';
 
@@ -10,114 +10,6 @@ import 'package:image_picker/image_picker.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     ProfilContollerImp contollerImp = Get.put(ProfilContollerImp());
-//     contollerImp.ProfilePhotoAndHistory();
-//     return Scaffold(
-//       appBar: AppBar(
-//         backgroundColor: Colors.orange,
-//         elevation: 0,
-//         title: Padding(
-//           padding: const EdgeInsets.only(bottom: 10),
-//           child: Text(
-//             'Profile',
-//             style: Theme.of(context).textTheme.headline1!.copyWith(
-//                   color: Colors.grey[800],
-//                 ),
-//           ),
-//         ),
-//         centerTitle: true,
-//       ),
-//       body: Padding(
-//         padding: const EdgeInsets.only(left: 40, top: 20),
-//         child: Column(
-//           children: [
-//             Obx(() {
-//               // عرض الصورة بناءً على الرابط المستلم
-//               return CircleAvatar(
-//                 radius: 100,
-//                 backgroundImage:
-//                     AssetImage('assets/image-1.jpg'), // صورة افتراضية
-//                 foregroundImage: contollerImp.userProfileImage.value.isNotEmpty
-//                     ? NetworkImage(contollerImp.userProfileImage.value)
-//                     : null,
-//               );
-//             }),
-//             SizedBox(
-//               height: 40,
-//             ),
-//             Obx(() {
-//               // عرض الاسم الكامل
-//               return Text(
-//                 contollerImp.fullName.value.isNotEmpty
-//                     ? contollerImp.fullName.value
-//                     : 'Name',
-//                 style: Theme.of(context).textTheme.headline1,
-//               );
-//             }),
-//             SizedBox(
-//               height: 20,
-//             ),
-//             Obx(() {
-//               return Text(
-//                 contollerImp.accountCreationDate.value.isNotEmpty
-//                     ? 'Account created on: ${contollerImp.accountCreationDate.value}'
-//                     : 'History of creating account',
-//                 style: Theme.of(context).textTheme.bodyText1,
-//               );
-//             }),
-//             SizedBox(
-//               height: 40,
-//             ),
-//             LogInButton(
-//               () {
-//                 Get.defaultDialog(
-//                   title: "Confirm Logout",
-//                   middleText: "Are you sure you want to logout?",
-//                   textCancel: "Cancel",
-//                   textConfirm: "OK",
-//                   confirmTextColor: Colors.blue,
-//                   onConfirm: () {
-//                     Get.back();
-//                     contollerImp.LogOut();
-//                   },
-//                   onCancel: () {
-//                     Get.back();
-//                   },
-//                 );
-//               },
-//               title: "LogOut",
-//               color: Colors.orange,
-//             ),
-//             SizedBox(
-//               height: 20,
-//             ),
-//             LogInButton(
-//               () {},
-//               title: "Chenge Language",
-//               color: Colors.orange,
-//             ),
-//             SizedBox(
-//               height: 20,
-//             ),
-//             LogInButton(
-//               () {
-//                 contollerImp.OldFatorasFunction();
-//               },
-//               title: "Old Fatora",
-//               color: Colors.orange,
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-
-
   @override
   Widget build(BuildContext context) {
     ProfilContollerImp contollerImp = Get.put(ProfilContollerImp());
@@ -147,9 +39,10 @@ class ProfileScreen extends StatelessWidget {
                   CircleAvatar(
                     radius: 100,
                     backgroundImage: AssetImage('assets/image-1.jpg'),
-                    foregroundImage: contollerImp.userProfileImage.value.isNotEmpty
-                        ? NetworkImage(contollerImp.userProfileImage.value)
-                        : null,
+                    foregroundImage:
+                        contollerImp.userProfileImage.value.isNotEmpty
+                            ? NetworkImage(contollerImp.userProfileImage.value)
+                            : null,
                   ),
                   IconButton(
                     icon: Icon(Icons.camera_alt, color: Colors.orange),
@@ -171,9 +64,7 @@ class ProfileScreen extends StatelessWidget {
                 ],
               );
             }),
-            SizedBox(height: 40),
-
-            // عرض الاسم مع إمكانية التعديل
+            SizedBox(height: 30),
             Obx(() {
               return Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -225,46 +116,80 @@ class ProfileScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyText1,
               );
             }),
-             SizedBox(
+            SizedBox(
               height: 40,
             ),
-            LogInButton(
-              () {
-                Get.defaultDialog(
-                  title: "Confirm Logout",
-                  middleText: "Are you sure you want to logout?",
-                  textCancel: "Cancel",
-                  textConfirm: "OK",
-                  confirmTextColor: Colors.blue,
-                  onConfirm: () {
-                    Get.back();
-                    contollerImp.LogOut();
-                  },
-                  onCancel: () {
-                    Get.back();
-                  },
-                );
-              },
-              title: "LogOut",
-              color: Colors.orange,
+            Row(
+              children: [
+                Container(
+                  width: 150,
+                  height: 100,
+                  child: LogInButton(
+                    () {
+                      Get.defaultDialog(
+                        title: "Confirm Logout",
+                        middleText: "Are you sure you want to logout?",
+                        textCancel: "Cancel",
+                        textConfirm: "OK",
+                        confirmTextColor: Colors.blue,
+                        onConfirm: () {
+                          Get.back();
+                          contollerImp.LogOut();
+                        },
+                        onCancel: () {
+                          Get.back();
+                        },
+                      );
+                    },
+                    title: "LogOut",
+                    color: Colors.orange,
+                  ),
+                ),
+                SizedBox(
+                  width: 20,
+                ),
+                Container(
+                  width: 150,
+                  height: 100,
+                  child: LogInButton(
+                    () {},
+                    title: "Chenge Language",
+                    color: Colors.orange,
+                  ),
+                ),
+              ],
             ),
             SizedBox(
               height: 20,
             ),
-            LogInButton(
-              () {},
-              title: "Chenge Language",
-              color: Colors.orange,
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            LogInButton(
-              () {
-                contollerImp.OldFatorasFunction();
-              },
-              title: "Old Fatora",
-              color: Colors.orange,
+            Row(
+              children: [
+                Container(
+                  width: 150,
+                  height: 100,
+                  child: LogInButton(
+                    () {
+                      contollerImp.OldFatorasFunction();
+                    },
+                    title: "Old Fatora",
+                    color: Colors.orange,
+                  ),
+                ),
+                SizedBox(
+                  width: 20,
+                ),
+                Container(
+                  width: 150,
+                  height: 100,
+                  child: LogInButton(
+                    () {
+                      contollerImp.GoToFavoriteScreen();
+                    },
+                    title: "Favorite",
+                    color: Colors.orange,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

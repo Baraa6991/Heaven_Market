@@ -27,6 +27,7 @@ class DiscribtionControllerImp extends DiscribtionController {
     try {
       dio.Response response = await Network.getData(
         url: Urls.getDicikrebtionByProducts(categoryId, storeId, productId),
+        
       );
 
       if (response.statusCode == 200) {

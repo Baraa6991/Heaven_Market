@@ -5,7 +5,7 @@ import 'package:delivery_app/core/Apis/Network.dart';
 import 'package:delivery_app/core/Apis/Urls.dart';
 import 'package:delivery_app/core/constant/route.dart';
 import 'package:delivery_app/view/screens/home/card.dart';
-import 'package:delivery_app/view/screens/home/favorit.dart';
+import 'package:delivery_app/view/screens/home/homescreencardview.dart/searchScreen.dart';
 import 'package:delivery_app/view/screens/home/profile.dart';
 import 'package:delivery_app/view/screens/home/homescreencardview.dart/homepage.dart';
 import 'package:dio/dio.dart';
@@ -21,7 +21,7 @@ abstract class HomePageController extends GetxController {
 }
 
 class HomePageControllerImp extends HomePageController {
-  bool isSearch=false;
+  bool isSearch = false;
   int indexPage = 0;
   List<Map<String, dynamic>> categories = [];
   List<Map<String, dynamic>> searchedProducts = [];
@@ -29,18 +29,20 @@ class HomePageControllerImp extends HomePageController {
     const HomePage(),
     const Cardd(),
     const ProfileScreen(),
-    const Favorit(),
+    const SearchScreen(),
   ];
   CeackSearch(String val) {
     if (val.isEmpty) {
-      isSearch=false;
+      isSearch = false;
     }
-    update(); 
-  }
-  OnSearchProducts(){
-    isSearch=true;
     update();
   }
+
+  OnSearchProducts() {
+    isSearch = true;
+    update();
+  }
+
   @override
   goToStoresSreen(String categoryName, int categoryId) {
     Get.toNamed(
@@ -67,18 +69,25 @@ class HomePageControllerImp extends HomePageController {
     indexPage = currentpage;
     update();
   }
+
+  @override
+  GoToSearshScreen() {
+    Get.toNamed(Approute.searshscreen);
+  }
   @override
   Future<void> searchProducts(String query) async {
   try {
     isSearch = true;
     update();
 
-    final url = "${Urls.baseUrl}/search/$query";
-    final response = await Network.getData(url: url);
+    final response = await Network.getData(url: "${Urls.auth}/search/$query");
+    
 
-    if (response.statusCode == 200) {
-      final data = response.data['data'];
-      searchedProducts = List<Map<String, dynamic>>.from(data[0]);
+    if (response.statusCode == 200 && response.data['successful']) {
+      
+      // فك القوائم الفرعية ودمجها في قائمة واحدة
+      List<dynamic> rawData = response.data['data'];
+      searchedProducts = rawData.expand((list) => list).cast<Map<String, dynamic>>().toList();
     } else {
       searchedProducts = [];
     }
@@ -90,56 +99,4 @@ class HomePageControllerImp extends HomePageController {
   }
 }
 
-  @override
-  GoToSearshScreen() {
-    Get.toNamed(Approute.searshscreen);
-  }
-// @override
-//   Future<void> fetchSearchResults(String query) async {
-//     try {
-//       isLoading.value = true;
-
-//       // إرسال الطلب مع الاستعلام
-//       final response = await Network.getData(url: '${Urls.auth}/search/$query');
-//       print("Response Data: ${response.data}");
-
-//       if (response.statusCode == 200 && response.data['successful']) {
-//         final fetchedProducts = response.data['data'] as List;
-
-//         // تحويل البيانات إلى شكل مناسب
-//         products.value = fetchedProducts.map((product) {
-//           return {
-//             "product_id": product['product_id'],
-//             "product_name": product['product_name'],
-//             "image": product['image'],
-//             "price": product['price'].toString(),
-//             "quantity": product['quantity'],
-//             "store_name": product['store_name'],
-//             "category": product['category']['category_name'],
-//           };
-//         }).toList();
-
-//         print("Products fetched: ${products.value}");
-//       } else {
-//         Get.snackbar(
-//           "Error",
-//           response.data['message'] ?? "Failed to search products.",
-//           snackPosition: SnackPosition.BOTTOM,
-//           backgroundColor: Colors.red,
-//           colorText: Colors.white,
-//         );
-//       }
-//     } catch (error) {
-//       print("Error: $error");
-//       Get.snackbar(
-//         "Error",
-//         "An error occurred: ${error.toString()}",
-//         snackPosition: SnackPosition.BOTTOM,
-//         backgroundColor: Colors.red,
-//         colorText: Colors.white,
-//       );
-//     } finally {
-//       isLoading.value = false;
-//     }
-//   }
 }

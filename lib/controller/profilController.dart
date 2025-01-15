@@ -1,4 +1,4 @@
-// ignore_for_file: non_constant_identifier_names, file_names
+// ignore_for_file: non_constant_identifier_names, file_names, avoid_print
 
 import 'dart:io';
 import 'package:delivery_app/core/Apis/ExceptionsHandle.dart';
@@ -13,6 +13,7 @@ abstract class ProfilContoller extends GetxController {
   LogOut();
   ChengeLang();
   OldFatorasFunction();
+  GoToFavoriteScreen();
   ProfilePhotoAndHistory();
   UpdateProfile({
     required String name,
@@ -40,11 +41,7 @@ class ProfilContollerImp extends ProfilContoller {
           accountCreationDate.value = data['created_at'] ?? '';
           userId.value = data['id'];
 
-          // تتبع البيانات
-          print('Image: ${userProfileImage.value}');
-          print('Full Name: ${fullName.value}');
-          print('Account Creation Date: ${accountCreationDate.value}');
-          print('User ID: ${userId.value}');
+         
         }
       }
     } catch (e) {
@@ -121,5 +118,10 @@ class ProfilContollerImp extends ProfilContoller {
     } catch (e) {
       print('Error in UpdateProfile: $e');
     }
+  }
+  
+  @override
+  GoToFavoriteScreen() {
+   Get.toNamed(Approute.favorit);
   }
 }
