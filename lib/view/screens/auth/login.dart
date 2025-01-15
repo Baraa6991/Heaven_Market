@@ -39,19 +39,6 @@ class LogIn extends GetView<LocalController> {
         onWillPop: alertExitApp,
         child: GetBuilder<LogInControllerImp>(
           builder: (controller) => HandlingDataRequest(
-              // serverExceptionWidget: Center(
-              //     child: Column(
-              //   children: [
-              //     Lottie.asset(ImageAssets.server, width: 250, height: 250),
-              //     LogInButton(
-              //       color: Colors.blue,
-              //       title: "Try Again",
-              //       () {
-              //         controller1.LogIn();
-              //       },
-              //     )
-              //   ],
-              // )),
               statusRequest: controller.statusRequest,
               widget: logInScreen(controller)),
         ),

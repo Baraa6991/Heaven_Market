@@ -11,7 +11,7 @@ class NotificationIcon extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.grey[200],
         borderRadius: BorderRadius.circular(10),
-      ),
+      ),  
       width: 60,
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: IconButton(

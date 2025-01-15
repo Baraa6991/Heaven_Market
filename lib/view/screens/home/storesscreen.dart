@@ -39,10 +39,8 @@ class StoresScreen extends GetView<HomePageControllerImp> {
         () {
           if (controllerImp.stories.isEmpty) {
             return Center(
-              child:
-                  //  CircularProgressIndicator(),
-                  Lottie.asset(ImageAssets.nodata,
-                      width: 250, height: 250, repeat: true),
+              child: Lottie.asset(ImageAssets.loading,
+                  width: 250, height: 250, repeat: true),
             );
           } else {
             return GridView.builder(

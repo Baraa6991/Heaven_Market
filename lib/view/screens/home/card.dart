@@ -2,12 +2,8 @@
 
 import 'package:delivery_app/controller/cardController.dart';
 import 'package:delivery_app/core/constant/image.dart';
-import 'package:delivery_app/view/wedgets/boduOfCard.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:lottie/lottie.dart';
 
 class Cardd extends StatelessWidget {
@@ -15,8 +11,11 @@ class Cardd extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CardControllerControllerImp controllerImp =
+    final CardControllerControllerImp controllerImp =
         Get.put(CardControllerControllerImp());
+
+    controllerImp.fetchCartItems();
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange,
@@ -24,7 +23,7 @@ class Cardd extends StatelessWidget {
         title: Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            'card',
+            'Card',
             style: Theme.of(context).textTheme.headline1!.copyWith(
                   color: Colors.grey[800],
                 ),
@@ -40,49 +39,141 @@ class Cardd extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.only(top: 10),
-                height: 550,
-                child:
-                //  GridView.builder(
-                  // itemCount: controllerImp.cartItems.length,
-                  // gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  //   crossAxisCount: 1,
-                  //   childAspectRatio: 3,
-                  //   mainAxisSpacing: 30,
-                  //   crossAxisSpacing: 30,
-                  // ),
-                  // itemBuilder: (ctx, index) {
-                  //   return 
-                    BodyOfCard()
-                  // },
-                // ),
+                height: 500,
+                child: Obx(() {
+                  if (controllerImp.isLoading.value) {
+                    return Center(
+                      child: Lottie.asset(ImageAssets.loading,
+                          width: 250, height: 250),
+                    );
+                  }
+                  if (controllerImp.cartItems.isEmpty) {
+                    return Center(
+                      child: Text(
+                        "No items in the cart",
+                        style: Theme.of(context).textTheme.headline1,
+                      ),
+                    );
+                  }
+                  return ListView.builder(
+                    itemCount: controllerImp.cartItems.length,
+                    itemBuilder: (context, index) {
+                      final item = controllerImp.cartItems[index];
+                      return Column(
+                        children: [
+                          Stack(
+                            children: [
+                              Container(
+                                height: 120,
+                                width: double.infinity,
+                                color: Colors.orange[300],
+                              ),
+                              Positioned(
+                                left: 2,
+                                child: Image.network(
+                                  item['productImage'],
+                                  height: 120,
+                                  width: 100,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Image.asset(
+                                      'assets/default_image.jpg',
+                                      height: 120,
+                                      width: 100,
+                                      fit: BoxFit.cover,
+                                    );
+                                  },
+                                ),
+                              ),
+                              Positioned(
+                                left: 180,
+                                top: 15,
+                                child: Text(
+                                  item['productName'],
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headline1!
+                                      .copyWith(fontSize: 20),
+                                ),
+                              ),
+                              Positioned(
+                                left: 180,
+                                top: 60,
+                                child: Text(
+                                  "\$${item['total_price']}",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headline1!
+                                      .copyWith(fontSize: 20),
+                                ),
+                              ),
+                              Positioned(
+                                right: 60,
+                                top: 15,
+                                child: IconButton(
+                                  icon: Icon(Icons.edit, color: Colors.blue),
+                                  onPressed: () {
+                                    controllerImp.showEditQuantityDialog(
+                                        context, controllerImp, item['id']);
+                                  },
+                                ),
+                              ),
+                              Positioned(
+                                right: 10,
+                                top: 15,
+                                child: IconButton(
+                                  icon: Icon(Icons.delete, color: Colors.red),
+                                  onPressed: () async {
+                                    // تأكيد الحذف قبل العملية
+                                    final confirm =
+                                        await Get.defaultDialog<bool>(
+                                      title: "تأكيد الحذف",
+                                      middleText: "هل تريد حذف هذا المنتج؟",
+                                      textConfirm: "نعم",
+                                      textCancel: "إلغاء",
+                                      confirmTextColor: Colors.white,
+                                      onConfirm: () => Get.back(result: true),
+                                      onCancel: () => Get.back(result: false),
+                                    );
+
+                                    if (confirm == true) {
+                                      await controllerImp.DeletProduct(
+                                          item['id']); 
+                                    }
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10),
+                        ],
+                      );
+                    },
+                  );
+                }),
               ),
-              SizedBox(
-                height: 20,
-              ),
+              SizedBox(height: 20),
               Padding(
-                padding: const EdgeInsets.only(left: 20, right: 20),
-                child: Column(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Totle Prise",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headline1!
-                              .copyWith(fontSize: 20),
-                        ),
-                        Text(
-                          r"$Prise",
-                          style: Theme.of(context)
-                              .textTheme
-                              .headline1!
-                              .copyWith(fontSize: 20),
-                        ),
-                      ],
-                    )
+                    Text(
+                      "Total Price",
+                      style: Theme.of(context)
+                          .textTheme
+                          .headline1!
+                          .copyWith(fontSize: 20),
+                    ),
+                    Obx(() {
+                      return Text(
+                        "\$${controllerImp.totalPrice.value.toStringAsFixed(2)}",
+                        style: Theme.of(context)
+                            .textTheme
+                            .headline1!
+                            .copyWith(fontSize: 20),
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -104,7 +195,7 @@ class Cardd extends StatelessWidget {
                         ),
                         child: MaterialButton(
                           onPressed: () {
-                            // controllerImp.Confirmorder();
+                            controllerImp.Confirmorder();
                           },
                           child: Text(
                             "Save",

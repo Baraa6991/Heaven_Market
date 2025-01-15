@@ -37,7 +37,7 @@ class LogInControllerImp extends LogInController {
         update();
       } else {
         print("object");
-        statusRequest = StatusRequest.loding; 
+        statusRequest = StatusRequest.loding;
         update();
         logInPostApi();
       }
@@ -50,11 +50,9 @@ class LogInControllerImp extends LogInController {
     try {
       await Network.postData(url: Urls.login, data: {
         "mobile": phone.text,
-        // "image": imagePickerController.selectedImage as String?,
       }).then((value) {
         print(value.data);
         if (value.data['successful'] == true) {
-          // AppSharedPreferences.saveToken(value.data['data']);
           statusRequest == StatusRequest.success;
           AppSharedPreferences.saveToken(value.data['data']);
           Get.offNamed(Approute.home);

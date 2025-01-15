@@ -37,20 +37,7 @@ class SignUp extends GetView<LocalController> {
         onWillPop: alertExitApp,
         child: GetBuilder<SignUpControllerImp>(
           builder: (controller) => HandlingDataRequest(
-              // serverExceptionWidget: Center(
-              //     child: Column(
-              //   mainAxisAlignment: MainAxisAlignment.center,
-              //   children: [
-              //     Lottie.asset(ImageAssets.server, width: 250, height: 250),
-              //     LogInButton(
-              //       color: Colors.blue,
-              //       title: "Try Again",
-              //       () {
-              //         controller.SignUp();
-              //       },
-              //     )
-              //   ],
-              // )),
+             
               statusRequest: controller.statusRequest,
               widget: signUpScreen(controller)),
         ),

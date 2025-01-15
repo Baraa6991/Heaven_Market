@@ -7,6 +7,7 @@ import 'package:delivery_app/view/screens/home/card.dart';
 import 'package:delivery_app/view/screens/home/favorit.dart';
 import 'package:delivery_app/view/screens/home/homescreen.dart';
 import 'package:delivery_app/view/screens/home/homescreencardview.dart/discribtionScreen.dart';
+import 'package:delivery_app/view/screens/home/homescreencardview.dart/searchScreen.dart';
 import 'package:delivery_app/view/screens/home/productsScreen.dart';
 import 'package:delivery_app/view/screens/home/profile.dart';
 import 'package:delivery_app/view/screens/language.dart';
@@ -30,12 +31,11 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: Approute.saccessSignUp, page: () => SaccessSignUp()),
   GetPage(name: Approute.home, page: () => HomeScreec()),
   GetPage(name: Approute.storesscreen, page: () => StoresScreen()),
-  GetPage(name:Approute.card, page: () => Cardd()),
+  GetPage(name: Approute.card, page: () => Cardd()),
   GetPage(name: Approute.favorit, page: () => Favorit()),
   GetPage(name: Approute.profileScreen, page: () => ProfileScreen()),
   GetPage(name: Approute.products, page: () => ProductsScreen()),
   GetPage(name: Approute.discribtion, page: () => Discribtion()),
   GetPage(name: Approute.oldFatoras, page: () => OldFatoras()),
+  GetPage(name: Approute.searshscreen, page: () => SearchScreen()),
 ];
-
-

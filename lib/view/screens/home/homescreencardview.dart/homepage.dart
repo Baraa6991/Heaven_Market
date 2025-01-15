@@ -15,52 +15,49 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<HomePageControllerImp>(builder: ((controller) => Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.orange,
-        elevation: 0,
-        title: Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Text(
-            "Home Page",
-            style: Theme.of(context).textTheme.headline1!.copyWith(
-                  color: Colors.grey[800],
-                ),
-          ),
-        ),
-        centerTitle: true,
-      ),
-      body: ListView(
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: 10),
-            padding: EdgeInsets.symmetric(horizontal: 15),
-            child: Row(
-              children: [
-                Expanded(
-                  child: SershField(
-                    onChanged: (val) {
-                      controller.CeackSearch(val);
-                    },
+    return GetBuilder<HomePageControllerImp>(
+        builder: ((controller) => Scaffold(
+              appBar: AppBar(
+                backgroundColor: Colors.orange,
+                elevation: 0,
+                title: Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    "Home Page",
+                    style: Theme.of(context).textTheme.headline1!.copyWith(
+                          color: Colors.grey[800],
+                        ),
                   ),
                 ),
-                SizedBox(width: 10),
-                NotificationIcon(),
-              ],
-            ),
-          ),
-          controller.isSearch
-              ? SearchScreen()
-              : SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      OfferList(),
-                      CategoriesScreen(),
-                    ],
+                centerTitle: true,
+              ),
+              body: ListView(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 10),
+                    padding: EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: SershField(),
+                        ),
+                        SizedBox(width: 10),
+                        NotificationIcon(),
+                      ],
+                    ),
                   ),
-                ),
-        ],
-      ),
-    )));
+                  controller.isSearch
+                      ? SearchScreen()
+                      : SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              OfferList(),
+                              CategoriesScreen(),
+                            ],
+                          ),
+                        ),
+                ],
+              ),
+            )));
   }
 }

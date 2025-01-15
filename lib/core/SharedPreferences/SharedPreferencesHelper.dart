@@ -31,9 +31,4 @@ class AppSharedPreferences {
       sharedPreferencesProvider!.contains(AppStrings.language);
   static removeArLang() =>
       sharedPreferencesProvider!.remove(AppStrings.language);
-  //theme
-  // static bool get getDarkTheme => sharedPreferencesProvider!.read(AppStrings.darkTheme) ??  false ;
-  // static saveDarkTheme(bool value) => sharedPreferencesProvider!.save(AppStrings.darkTheme, value);
-  // static bool get hasDarkTheme => sharedPreferencesProvider!.contains(AppStrings.darkTheme);
-  // static removeDarkTheme() => sharedPreferencesProvider!.remove(AppStrings.darkTheme);
 }

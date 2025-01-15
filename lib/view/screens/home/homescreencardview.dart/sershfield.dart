@@ -5,19 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SershField extends StatelessWidget {
-  final void Function(String)? onChanged;
   const SershField({
-    super.key, this.onChanged,
+    super.key, 
   });
 
   @override
   Widget build(BuildContext context) {
     HomePageControllerImp controllerImp=Get.put(HomePageControllerImp());
     return TextFormField(
-      onChanged: onChanged,
       decoration: InputDecoration(
           prefixIcon: IconButton(
-            onPressed: () {controllerImp.OnSearchProducts();},
+            onPressed: () {controllerImp.GoToSearshScreen();},
             icon: Icon(Icons.search),
           ),
           hintText: "Find Product",

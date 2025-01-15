@@ -15,8 +15,6 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
   final int? categoryId = Get.arguments?['categoryId'];
   final int? storeId = Get.arguments?['storeId'];
   final int? productId = Get.arguments?['productId'];
- 
-
 
   @override
   Widget build(BuildContext context) {
@@ -45,14 +43,12 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
       body: Obx(
         () {
           if (productsControllerImp.isLoading.value) {
-            // عرض دائرة تحميل أثناء جلب البيانات
             return Center(
               child: CircularProgressIndicator(color: Colors.orange),
             );
           }
 
           if (productsControllerImp.errorMessage.isNotEmpty) {
-            // عرض رسالة الخطأ إذا حدث خطأ
             return Center(
               child: Text(
                 productsControllerImp.errorMessage.value,
@@ -63,13 +59,12 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
           }
 
           if (productsControllerImp.products.isEmpty) {
-            // عرض رسالة إذا لم تكن هناك منتجات
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Lottie.asset(
-                    ImageAssets.nodata,
+                    ImageAssets.loading,
                     width: 200,
                     height: 200,
                     repeat: true,
@@ -84,7 +79,6 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
             );
           }
 
-          // عرض المنتجات في GridView
           return GridView.builder(
             padding: EdgeInsets.all(10),
             itemCount: productsControllerImp.products.length,
@@ -105,7 +99,6 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
                     storeId: storeId as int,
                     productId: product['productId'],
                     storeName: storeName,
-                  
                   );
                 },
                 child: Product(
@@ -115,7 +108,6 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
                   storeId: storeId as int,
                   productId: product['id'],
                   storeName: storeName,
-                  
                 ),
               );
             },

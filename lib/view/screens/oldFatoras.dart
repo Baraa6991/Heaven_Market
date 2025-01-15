@@ -1,14 +1,23 @@
-// ignore_for_file: deprecated_member_use, prefer_const_constructors, unnecessary_import, file_names
+// ignore_for_file: deprecated_member_use, prefer_const_constructors, must_be_immutable, file_names
 
+import 'package:delivery_app/controller/cardController.dart';
+import 'package:delivery_app/core/constant/image.dart';
 import 'package:delivery_app/view/screens/home/oldFatorasBody.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 
 class OldFatoras extends StatelessWidget {
-  const OldFatoras({super.key});
+  OldFatoras({super.key});
+
+      
+     
 
   @override
   Widget build(BuildContext context) {
+     final CardControllerControllerImp controllerImp =
+      Get.put(CardControllerControllerImp());
+      controllerImp.fetchOldReceipts();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange,
@@ -24,18 +33,30 @@ class OldFatoras extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: GridView.builder(
-        itemCount: 6,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 1,
-          childAspectRatio: 0.7,
-          mainAxisSpacing: 30,
-          crossAxisSpacing: 30,
-        ),
-        itemBuilder: (ctx, index) {
-          return OldFatorasBody();
-        },
-      ),
+      body: Obx(() {
+        if (controllerImp.isLoading.value) {
+          return Center(
+              child:
+                  Lottie.asset(ImageAssets.loading, width: 250, height: 250));
+        }
+
+        if (controllerImp.orders.isEmpty) {
+          return Center(child: Text('No orders found.'));
+        }
+
+        return ListView.builder(
+          itemCount: controllerImp.orders.length,
+          itemBuilder: (context, index) {
+            final order = controllerImp.orders[index];
+            print("Displaying Order: $order");
+            return OldFatorasBody(
+              orderId: order['id'],
+              totalPrice: order['total_price'],
+              cartItems: order['cart_items'],
+            );
+          },
+        );
+      }),
     );
   }
 }

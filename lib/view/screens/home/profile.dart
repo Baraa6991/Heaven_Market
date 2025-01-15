@@ -1,29 +1,137 @@
 // ignore_for_file: deprecated_member_use, prefer_const_constructors
 
+import 'dart:io';
+
 import 'package:delivery_app/controller/profilController.dart';
 import 'package:delivery_app/view/wedgets/loginButton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     ProfilContollerImp contollerImp = Get.put(ProfilContollerImp());
+//     contollerImp.ProfilePhotoAndHistory();
+//     return Scaffold(
+//       appBar: AppBar(
+//         backgroundColor: Colors.orange,
+//         elevation: 0,
+//         title: Padding(
+//           padding: const EdgeInsets.only(bottom: 10),
+//           child: Text(
+//             'Profile',
+//             style: Theme.of(context).textTheme.headline1!.copyWith(
+//                   color: Colors.grey[800],
+//                 ),
+//           ),
+//         ),
+//         centerTitle: true,
+//       ),
+//       body: Padding(
+//         padding: const EdgeInsets.only(left: 40, top: 20),
+//         child: Column(
+//           children: [
+//             Obx(() {
+//               // عرض الصورة بناءً على الرابط المستلم
+//               return CircleAvatar(
+//                 radius: 100,
+//                 backgroundImage:
+//                     AssetImage('assets/image-1.jpg'), // صورة افتراضية
+//                 foregroundImage: contollerImp.userProfileImage.value.isNotEmpty
+//                     ? NetworkImage(contollerImp.userProfileImage.value)
+//                     : null,
+//               );
+//             }),
+//             SizedBox(
+//               height: 40,
+//             ),
+//             Obx(() {
+//               // عرض الاسم الكامل
+//               return Text(
+//                 contollerImp.fullName.value.isNotEmpty
+//                     ? contollerImp.fullName.value
+//                     : 'Name',
+//                 style: Theme.of(context).textTheme.headline1,
+//               );
+//             }),
+//             SizedBox(
+//               height: 20,
+//             ),
+//             Obx(() {
+//               return Text(
+//                 contollerImp.accountCreationDate.value.isNotEmpty
+//                     ? 'Account created on: ${contollerImp.accountCreationDate.value}'
+//                     : 'History of creating account',
+//                 style: Theme.of(context).textTheme.bodyText1,
+//               );
+//             }),
+//             SizedBox(
+//               height: 40,
+//             ),
+//             LogInButton(
+//               () {
+//                 Get.defaultDialog(
+//                   title: "Confirm Logout",
+//                   middleText: "Are you sure you want to logout?",
+//                   textCancel: "Cancel",
+//                   textConfirm: "OK",
+//                   confirmTextColor: Colors.blue,
+//                   onConfirm: () {
+//                     Get.back();
+//                     contollerImp.LogOut();
+//                   },
+//                   onCancel: () {
+//                     Get.back();
+//                   },
+//                 );
+//               },
+//               title: "LogOut",
+//               color: Colors.orange,
+//             ),
+//             SizedBox(
+//               height: 20,
+//             ),
+//             LogInButton(
+//               () {},
+//               title: "Chenge Language",
+//               color: Colors.orange,
+//             ),
+//             SizedBox(
+//               height: 20,
+//             ),
+//             LogInButton(
+//               () {
+//                 contollerImp.OldFatorasFunction();
+//               },
+//               title: "Old Fatora",
+//               color: Colors.orange,
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+
 
   @override
   Widget build(BuildContext context) {
     ProfilContollerImp contollerImp = Get.put(ProfilContollerImp());
     contollerImp.ProfilePhotoAndHistory();
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange,
         elevation: 0,
-        title: Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Text(
-            'Profile',
-            style: Theme.of(context).textTheme.headline1!.copyWith(
-                  color: Colors.grey[800],
-                ),
-          ),
+        title: Text(
+          'Profile',
+          style: Theme.of(context).textTheme.headline1!.copyWith(
+                color: Colors.grey[800],
+              ),
         ),
         centerTitle: true,
       ),
@@ -31,32 +139,84 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.only(left: 40, top: 20),
         child: Column(
           children: [
+            // عرض الصورة الشخصية مع زر الكاميرا
             Obx(() {
-              // عرض الصورة بناءً على الرابط المستلم
-              return CircleAvatar(
-                radius: 100,
-                backgroundImage:
-                    AssetImage('assets/image-1.jpg'), // صورة افتراضية
-                foregroundImage: contollerImp.userProfileImage.value.isNotEmpty
-                    ? NetworkImage(contollerImp.userProfileImage.value)
-                    : null,
+              return Stack(
+                alignment: Alignment.bottomRight,
+                children: [
+                  CircleAvatar(
+                    radius: 100,
+                    backgroundImage: AssetImage('assets/image-1.jpg'),
+                    foregroundImage: contollerImp.userProfileImage.value.isNotEmpty
+                        ? NetworkImage(contollerImp.userProfileImage.value)
+                        : null,
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.camera_alt, color: Colors.orange),
+                    onPressed: () async {
+                      final picker = ImagePicker();
+                      final pickedFile =
+                          await picker.pickImage(source: ImageSource.gallery);
+                      if (pickedFile != null) {
+                        File newImage = File(pickedFile.path);
+                        await contollerImp.UpdateProfile(
+                          name: contollerImp.fullName.value,
+                          image: newImage,
+                          userId: contollerImp.userId.value,
+                        );
+                        await contollerImp.ProfilePhotoAndHistory();
+                      }
+                    },
+                  ),
+                ],
               );
             }),
-            SizedBox(
-              height: 40,
-            ),
+            SizedBox(height: 40),
+
+            // عرض الاسم مع إمكانية التعديل
             Obx(() {
-              // عرض الاسم الكامل
-              return Text(
-                contollerImp.fullName.value.isNotEmpty
-                    ? contollerImp.fullName.value
-                    : 'Name',
-                style: Theme.of(context).textTheme.headline1,
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    contollerImp.fullName.value.isNotEmpty
+                        ? contollerImp.fullName.value
+                        : 'Name',
+                    style: Theme.of(context).textTheme.headline1,
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.edit, color: Colors.orange),
+                    onPressed: () {
+                      TextEditingController nameController =
+                          TextEditingController(
+                              text: contollerImp.fullName.value);
+                      Get.defaultDialog(
+                        title: "Change Name",
+                        content: TextFormField(
+                          controller: nameController,
+                          decoration: InputDecoration(
+                            labelText: "New Name",
+                          ),
+                        ),
+                        textConfirm: "Update",
+                        textCancel: "Cancel",
+                        onConfirm: () async {
+                          Get.back();
+                          await contollerImp.UpdateProfile(
+                            name: nameController.text,
+                            userId: contollerImp.userId.value,
+                          );
+                          await contollerImp.ProfilePhotoAndHistory();
+                        },
+                      );
+                    },
+                  ),
+                ],
               );
             }),
-            SizedBox(
-              height: 20,
-            ),
+            SizedBox(height: 20),
+
+            // عرض تاريخ إنشاء الحساب
             Obx(() {
               return Text(
                 contollerImp.accountCreationDate.value.isNotEmpty
@@ -65,7 +225,7 @@ class ProfileScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyText1,
               );
             }),
-            SizedBox(
+             SizedBox(
               height: 40,
             ),
             LogInButton(
@@ -77,11 +237,11 @@ class ProfileScreen extends StatelessWidget {
                   textConfirm: "OK",
                   confirmTextColor: Colors.blue,
                   onConfirm: () {
-                    Get.back(); 
+                    Get.back();
                     contollerImp.LogOut();
                   },
                   onCancel: () {
-                    Get.back(); 
+                    Get.back();
                   },
                 );
               },

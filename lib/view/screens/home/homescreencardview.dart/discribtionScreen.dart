@@ -18,13 +18,12 @@ class Discribtion extends StatelessWidget {
     final int productId = arguments?['productId'] ?? 0;
     final int categoryId = arguments?['categoryId'] ?? 1;
     final int storeId = arguments?['storeId'] ?? 3;
-   
 
     DiscribtionControllerImp controllerImp =
         Get.put(DiscribtionControllerImp());
 
-    // تم تعديل هنا لتكون القيم متغيرة وليست ثابتة
     controllerImp.fetchProductDetails(categoryId, storeId, productId);
+    TextEditingController quantityController = TextEditingController();
 
     return Scaffold(
       floatingActionButton: Stack(
@@ -42,14 +41,21 @@ class Discribtion extends StatelessWidget {
             color: Colors.blue,
             iconData: Icons.shopping_basket_outlined,
             onPressed: () {
+              final quantity = int.tryParse(quantityController.text) ?? 1;
+
               final cardController = Get.put(CardControllerControllerImp());
+
+              final availableQuantity = controllerImp.availableQuantity.value;
+
               cardController.AddToCard(
-                quantity: 1,
+                quantity: quantity,
                 storeId: storeId,
                 productId: productId,
                 productName: productName,
                 productImage: productImage,
-                produtprise: double.tryParse(controllerImp.productPrice.value) ?? 0.0
+                productPrice:
+                    double.tryParse(controllerImp.productPrice.value) ?? 0.0,
+                availableQuantity: availableQuantity,
               );
             },
           ),
@@ -96,7 +102,6 @@ class Discribtion extends StatelessWidget {
                     child: Lottie.asset(ImageAssets.loading,
                         width: 250, height: 250));
               }
-
               if (controllerImp.errorMessage.isNotEmpty) {
                 return Text(controllerImp.errorMessage.value);
               }
@@ -118,7 +123,29 @@ class Discribtion extends StatelessWidget {
                 ),
               );
             }),
-            SizedBox(height: 20),
+            SizedBox(height: 40),
+            Padding(
+              padding: const EdgeInsets.only(right: 200, left: 10),
+              child: TextField(
+                controller: quantityController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  helperStyle: TextStyle(fontSize: 9),
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  contentPadding: EdgeInsets.symmetric(
+                    vertical: 5,
+                    horizontal: 40,
+                  ),
+                  labelText: "quantity",
+                  suffixStyle: Theme.of(context).textTheme.bodyText1,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      40,
+                    ),
+                  ),
+                ),
+              ),
+            )
           ],
         ),
       ),

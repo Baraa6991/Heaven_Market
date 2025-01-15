@@ -13,7 +13,7 @@ class Network {
 
   static init() {
     dio = Dio(BaseOptions(
-      connectTimeout: Duration(seconds: 20),
+      connectTimeout: Duration(seconds: 40),
       headers: {
         'Content-Type': 'application/json',
         "Accept": 'application/json',
@@ -21,7 +21,7 @@ class Network {
       },
     ));
 
-    // إضافة Pretty Dio Logger
+  
     dio.interceptors.add(PrettyDioLogger(
         requestHeader: false,
         requestBody: true,
@@ -32,7 +32,6 @@ class Network {
         compact: true,
         maxWidth: 1000));
 
-    // تحقق من المنصة وإعداد Dio بناءً على ذلك
     if (!kIsWeb && (io.Platform.isAndroid || io.Platform.isIOS)) {
       (dio.httpClientAdapter as IOHttpClientAdapter).onHttpClientCreate =
           (io.HttpClient client) {
@@ -57,7 +56,7 @@ class Network {
   }
 
   static Future<Response> postData({
-    required String url,
+    required String url,  
     var data,
   }) async {
     dio.options.headers = {
@@ -82,18 +81,7 @@ class Network {
     return await dio.put(url, data: data);
   }
 
-  static Future<Response> patchData({
-    required String url,
-    Map<String, dynamic>? data,
-  }) async {
-    dio.options.headers = {
-      'Authorization': "Bearer ${AppSharedPreferences.getToken}",
-      'Content-Type': 'application/json',
-      "Accept": 'application/json',
-      "Accept-Charset": "application/json",
-    };
-    return await dio.patch(url, data: data);
-  }
+ 
 
   static Future<Response> deleteData({
     required String url,

@@ -13,4 +13,5 @@ class Approute {
   static const String products = '/products';
   static const String discribtion = '/discribtion';
   static const String oldFatoras = '/oldFatoras';
+  static const String searshscreen = '/searshscreen';
 }
