@@ -28,7 +28,7 @@ class StoresScreen extends GetView<HomePageControllerImp> {
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             categoryName,
-            style: Theme.of(context).textTheme.headline1!.copyWith(
+            style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   color: Colors.grey[800],
                 ),
           ),

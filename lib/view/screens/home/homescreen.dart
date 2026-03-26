@@ -21,7 +21,7 @@ class HomeScreec extends StatelessWidget {
                     onPressed: () {
                       controller.changePage(0);
                     },
-                    text: "Home",
+                    text: "iconNavBar4".tr,
                     iconData: Icons.home_outlined,
                     activeButton: controller.indexPage == 0 ? true : false,
                   ),
@@ -29,7 +29,7 @@ class HomeScreec extends StatelessWidget {
                     onPressed: () {
                       controller.changePage(1);
                     },
-                    text: "Card",
+                    text: "iconNavBar3".tr,
                     iconData: Icons.shopping_basket_outlined,
                     activeButton: controller.indexPage == 1 ? true : false,
                   ),
@@ -37,7 +37,7 @@ class HomeScreec extends StatelessWidget {
                     onPressed: () {
                       controller.changePage(2);
                     },
-                    text: "Profile",
+                    text: "iconNavBar2".tr,
                     iconData: Icons.person_2_outlined,
                     activeButton: controller.indexPage == 2 ? true : false,
                   ),
@@ -45,7 +45,7 @@ class HomeScreec extends StatelessWidget {
                     onPressed: () {
                       controller.changePage(3);
                     },
-                    text: "Searsh",
+                    text: "iconNavBar1".tr,
                     iconData: Icons.search_outlined,
                     activeButton: controller.indexPage == 3 ? true : false,
                   ),

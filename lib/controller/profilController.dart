@@ -6,6 +6,7 @@ import 'package:delivery_app/core/Apis/Network.dart';
 import 'package:delivery_app/core/Apis/Urls.dart';
 import 'package:delivery_app/core/constant/route.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 
@@ -59,16 +60,16 @@ class ProfilContollerImp extends ProfilContoller {
           Get.snackbar('Success', data['message']);
           Get.offAllNamed(Approute.login);
         } else {
-          Get.snackbar('Error', 'Logout failed');
+          Get.snackbar('snackBar3'.tr, 'Logout failed');
         }
       } else {
-        Get.snackbar('Error', 'Failed to logout');
+        Get.snackbar('snackBar3'.tr, 'Failed to logout');
       }
     } on DioException catch (e) {
       final errorMessage = exceptionsHandle(error: e);
-      Get.snackbar('Error', errorMessage);
+      Get.snackbar('snackBar3'.tr, errorMessage);
     } catch (e) {
-      Get.snackbar('Error', 'An unexpected error occurred');
+      Get.snackbar('snackBar3'.tr, 'An unexpected error occurred');
     }
   }
 
@@ -108,12 +109,18 @@ class ProfilContollerImp extends ProfilContoller {
       );
 
       if (response.statusCode == 200 && response.data['successful'] == true) {
-        Get.snackbar('Profile Update', 'Profile updated successfully');
+       Get.snackbar(
+        "snackBar2".tr,
+        "snackBar13".tr,
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.green,
+        colorText: Colors.white,
+      );
 
-        // استدعاء تحديث الملف الشخصي
+       
         await ProfilePhotoAndHistory();
       } else {
-        Get.snackbar('Error', response.data['message'] ?? 'Update failed');
+        Get.snackbar('snackBar3'.tr, response.data['message'] ?? 'Update failed');
       }
     } catch (e) {
       print('Error in UpdateProfile: $e');

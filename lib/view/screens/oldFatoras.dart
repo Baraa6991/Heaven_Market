@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
 class OldFatoras extends StatelessWidget {
-  OldFatoras({super.key});
+  const OldFatoras({super.key});
 
       
      
@@ -25,8 +25,8 @@ class OldFatoras extends StatelessWidget {
         title: Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            'Old Fatoras',
-            style: Theme.of(context).textTheme.headline1!.copyWith(
+            'profil4'.tr,
+            style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   color: Colors.grey[800],
                 ),
           ),

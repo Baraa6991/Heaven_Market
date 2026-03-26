@@ -34,14 +34,14 @@ class OldFatorasBody extends StatelessWidget {
               color: Colors.orange,
               child: Text(
                 'Order ID: $orderId',
-                style: Theme.of(context).textTheme.headline6!.copyWith(
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
               ),
             ),
             SizedBox(
-              height: 200, // حدد ارتفاعًا مناسبًا هنا
+              height: 200,
               child: ListView.separated(
                 itemCount: cartItems.length,
                 separatorBuilder: (context, index) => Divider(),

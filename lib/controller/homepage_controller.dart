@@ -81,11 +81,7 @@ class HomePageControllerImp extends HomePageController {
     update();
 
     final response = await Network.getData(url: "${Urls.auth}/search/$query");
-    
-
     if (response.statusCode == 200 && response.data['successful']) {
-      
-      // فك القوائم الفرعية ودمجها في قائمة واحدة
       List<dynamic> rawData = response.data['data'];
       searchedProducts = rawData.expand((list) => list).cast<Map<String, dynamic>>().toList();
     } else {

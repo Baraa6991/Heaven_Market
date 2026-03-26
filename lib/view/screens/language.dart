@@ -7,41 +7,43 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 class Language extends GetView<LocalController> {
   const Language({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 50),
-            child: Text(
-              'choose language'.tr,
-              style: Theme.of(context).textTheme.headline1,
-              textAlign: TextAlign.center,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 40),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 60),
+              child: Text(
+                'choose language'.tr,
+                style: Theme.of(context).textTheme.displayLarge,
+                textAlign: TextAlign.center,
+              ),
             ),
-          ),
-          SizedBox(height: 40),
-          LanguageButton(
-            textButton: 'Ar',
-            onPressed: () {
-              controller.changeLang('ar');
-              Get.offNamed(Approute.onBoarding);
-            },
-          ),
-          SizedBox(height: 20),
-          LanguageButton(
-            textButton: 'En',
-            onPressed: () {
-              controller.changeLang('en');
-              Get.offNamed(Approute.onBoarding);
-            },
-          ),
-        ],
+            SizedBox(height: 40),
+            LanguageButton(
+              textButton: 'Ar',
+              onPressed: () {
+                controller.changeLang('ar');
+                Get.offNamed(Approute.onBoarding);
+              },
+            ),
+            SizedBox(height: 20),
+            LanguageButton(
+              textButton: 'En',
+              onPressed: () {
+                controller.changeLang('en');
+                Get.offNamed(Approute.onBoarding);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 ThemeData themeEnglesh = ThemeData(
   fontFamily: 'Cairo',
   textTheme: TextTheme(
-    headline1: TextStyle(
+    displayLarge: TextStyle(
       fontWeight: FontWeight.bold,
       fontSize: 40,
     ),
-    bodyText1: TextStyle(
+    bodyLarge: TextStyle(
       fontSize: 20,
       height: 2,
       color: Colors.grey,
@@ -19,11 +19,11 @@ ThemeData themeEnglesh = ThemeData(
 ThemeData themeArabic = ThemeData(
   fontFamily: 'Amiri',
   textTheme: TextTheme(
-    headline1: TextStyle(
+    displayLarge: TextStyle(
       fontWeight: FontWeight.bold,
       fontSize: 40,
     ),
-    bodyText1: TextStyle(
+    bodyLarge: TextStyle(
       fontSize: 20,
       height: 2,
       color: Colors.grey,

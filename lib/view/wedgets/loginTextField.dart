@@ -92,7 +92,7 @@ class LogInTextField extends StatelessWidget {
             horizontal: 40,
           ),
           labelText: labelText,
-          suffixStyle: Theme.of(context).textTheme.bodyText1,
+          suffixStyle: Theme.of(context).textTheme.bodyLarge,
           suffixIcon: InkWell(
             onTap: onTapIcon,
             child: Icon(iconData),

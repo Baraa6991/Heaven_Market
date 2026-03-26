@@ -24,7 +24,7 @@ List<GetPage<dynamic>>? routes = [
   GetPage(
     name: '/',
     page: () => Language(),
-    middlewares: [MyMiddleWare()],
+    // middlewares: [MyMiddleWare()],
   ),
   GetPage(name: Approute.login, page: () => LogIn()),
   GetPage(name: Approute.signUp, page: () => SignUp()),

@@ -24,7 +24,7 @@ class SaccessSignUp extends StatelessWidget {
             'SaccessSignUp'.tr,
             style: Theme.of(context)
                 .textTheme
-                .headline1!
+                .displayLarge!
                 .copyWith(color: Colors.grey[800]),
           ),
         ),

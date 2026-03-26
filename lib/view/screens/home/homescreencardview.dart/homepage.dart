@@ -20,8 +20,8 @@ class HomePage extends StatelessWidget {
                 title: Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Text(
-                    "Home Page",
-                    style: Theme.of(context).textTheme.headline1!.copyWith(
+                    "homepage".tr,
+                    style: Theme.of(context).textTheme.displayLarge!.copyWith(
                           color: Colors.grey[800],
                         ),
                   ),

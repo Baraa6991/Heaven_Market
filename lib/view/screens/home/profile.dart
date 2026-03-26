@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:delivery_app/controller/profilController.dart';
+import 'package:delivery_app/core/localization/changedlocal.dart';
 import 'package:delivery_app/view/wedgets/loginButton.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,24 +15,24 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ProfilContollerImp contollerImp = Get.put(ProfilContollerImp());
     contollerImp.ProfilePhotoAndHistory();
-
+    LocalController localController =Get.put(LocalController());
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange,
         elevation: 0,
         title: Text(
-          'Profile',
-          style: Theme.of(context).textTheme.headline1!.copyWith(
+          'iconNavBar2'.tr,
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(
                 color: Colors.grey[800],
               ),
         ),
         centerTitle: true,
       ),
       body: Padding(
-        padding: const EdgeInsets.only(left: 40, top: 20),
+        padding: const EdgeInsets.only(left: 20, top: 20),
         child: Column(
           children: [
-            // عرض الصورة الشخصية مع زر الكاميرا
+            
             Obx(() {
               return Stack(
                 alignment: Alignment.bottomRight,
@@ -73,7 +74,7 @@ class ProfileScreen extends StatelessWidget {
                     contollerImp.fullName.value.isNotEmpty
                         ? contollerImp.fullName.value
                         : 'Name',
-                    style: Theme.of(context).textTheme.headline1,
+                    style: Theme.of(context).textTheme.displayLarge,
                   ),
                   IconButton(
                     icon: Icon(Icons.edit, color: Colors.orange),
@@ -107,89 +108,137 @@ class ProfileScreen extends StatelessWidget {
             }),
             SizedBox(height: 20),
 
-            // عرض تاريخ إنشاء الحساب
+            
             Obx(() {
               return Text(
                 contollerImp.accountCreationDate.value.isNotEmpty
                     ? 'Account created on: ${contollerImp.accountCreationDate.value}'
                     : 'History of creating account',
-                style: Theme.of(context).textTheme.bodyText1,
+                style: Theme.of(context).textTheme.bodyLarge,
               );
             }),
             SizedBox(
               height: 40,
             ),
-            Row(
-              children: [
-                Container(
-                  width: 150,
-                  height: 100,
-                  child: LogInButton(
-                    () {
-                      Get.defaultDialog(
-                        title: "Confirm Logout",
-                        middleText: "Are you sure you want to logout?",
-                        textCancel: "Cancel",
-                        textConfirm: "OK",
-                        confirmTextColor: Colors.blue,
-                        onConfirm: () {
-                          Get.back();
-                          contollerImp.LogOut();
-                        },
-                        onCancel: () {
-                          Get.back();
-                        },
-                      );
-                    },
-                    title: "LogOut",
-                    color: Colors.orange,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 26),
+              child: Row(
+                children: [
+                  Container(
+                    width: 150,
+                    height: 100,
+                    child: LogInButton(
+                      () {
+                        Get.defaultDialog(
+                          title: "Confirm Logout",
+                          middleText: "Are you sure you want to logout?",
+                          textCancel: "Cancel",
+                          textConfirm: "OK",
+                          confirmTextColor: Colors.blue,
+                          onConfirm: () {
+                            Get.back();
+                            contollerImp.LogOut();
+                          },
+                          onCancel: () {
+                            Get.back();
+                          },
+                        );
+                      },
+                      title: "profil1".tr,
+                      color: Colors.orange,
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: 20,
-                ),
-                Container(
-                  width: 150,
-                  height: 100,
-                  child: LogInButton(
-                    () {},
-                    title: "Chenge Language",
-                    color: Colors.orange,
+                  SizedBox(
+                    width: 20,
                   ),
-                ),
-              ],
+                  Container(
+                    width: 150,
+                    height: 100,
+                    child: LogInButton(
+                      () {
+                        Get.defaultDialog(
+                          title: "اختر اللغة", 
+                          content: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.orange,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  localController.changeLang('ar');
+                                  Get.back();
+                                },
+                                child: Text(
+                                  "عربي",
+                                  style: const TextStyle(fontSize: 18),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.blue,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  localController.changeLang('en');
+                                  Get.back();
+                                },
+                                child: Text(
+                                  "English",
+                                  style: const TextStyle(fontSize: 18),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      title: "profil2".tr,
+                      color: Colors.orange,
+                    ),
+                  ),
+                ],
+              ),
             ),
             SizedBox(
               height: 20,
             ),
-            Row(
-              children: [
-                Container(
-                  width: 150,
-                  height: 100,
-                  child: LogInButton(
-                    () {
-                      contollerImp.OldFatorasFunction();
-                    },
-                    title: "Old Fatora",
-                    color: Colors.orange,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 26),
+              child: Row(
+                children: [
+                  Container(
+                    width: 150,
+                    height: 100,
+                    child: LogInButton(
+                      () {
+                        contollerImp.OldFatorasFunction();
+                      },
+                      title: "profil4".tr,
+                      color: Colors.orange,
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: 20,
-                ),
-                Container(
-                  width: 150,
-                  height: 100,
-                  child: LogInButton(
-                    () {
-                      contollerImp.GoToFavoriteScreen();
-                    },
-                    title: "Favorite",
-                    color: Colors.orange,
+                  SizedBox(
+                    width: 20,
                   ),
-                ),
-              ],
+                  Container(
+                    width: 150,
+                    height: 100,
+                    child: LogInButton(
+                      () {
+                        contollerImp.GoToFavoriteScreen();
+                      },
+                      title: "profil3".tr,
+                      color: Colors.orange,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

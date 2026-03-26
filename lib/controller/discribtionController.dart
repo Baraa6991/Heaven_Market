@@ -15,40 +15,88 @@ abstract class DiscribtionController extends GetxController {
 
 class DiscribtionControllerImp extends DiscribtionController {
  
-   var isLoading = true.obs;
+  //  var isLoading = true.obs;
+  // var errorMessage = ''.obs;
+  // var productDescription = ''.obs;
+  // var productPrice = ''.obs;
+  // var availableQuantity = 0.obs; 
+  var isLoading = false.obs;
+
+
   var errorMessage = ''.obs;
+
+  
+  var productName = ''.obs;
+  var productImage = ''.obs;
   var productDescription = ''.obs;
   var productPrice = ''.obs;
-  var availableQuantity = 0.obs; 
 
+
+  var availableQuantity = 0.obs;
+
+
+  var isFavorite = false.obs;
+
+  
+  var storeName = ''.obs;
+
+  // @override
+  // Future<void> fetchProductDetails(
+  //     int categoryId, int storeId, int productId) async {
+  //   try {
+  //     dio.Response response = await Network.getData(
+  //       url: Urls.getDicikrebtionByProducts(categoryId, storeId, productId),
+        
+  //     );
+
+  //     if (response.statusCode == 200) {
+  //       productDescription.value =
+  //           response.data['data']['description'] ?? 'No description available';
+  //       productPrice.value =
+  //           (double.tryParse(response.data['data']['price']) ?? 0.0).toString();
+
+        
+  //       availableQuantity.value = response.data['data']['quantity'] ?? 0;
+  //     } else {
+  //       errorMessage.value = 'فشل في جلب تفاصيل المنتج. حاول مرة أخرى.';
+  //     }
+  //   } on DioException catch (e) {
+  //     errorMessage.value = exceptionsHandle(error: e);
+  //   } catch (e) {
+  //     errorMessage.value = 'حدث خطأ غير متوقع: $e';
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
   @override
-  Future<void> fetchProductDetails(
-      int categoryId, int storeId, int productId) async {
-    try {
-      dio.Response response = await Network.getData(
-        url: Urls.getDicikrebtionByProducts(categoryId, storeId, productId),
-        
-      );
+Future<void> fetchProductDetails(int categoryId, int storeId, int productId) async {
+  try {
+    isLoading.value = true; 
+    dio.Response response = await Network.getData(
+      url: Urls.getDicikrebtionByProducts(categoryId, storeId, productId),
+    );
 
-      if (response.statusCode == 200) {
-        productDescription.value =
-            response.data['data']['description'] ?? 'No description available';
-        productPrice.value =
-            (double.tryParse(response.data['data']['price']) ?? 0.0).toString();
-
-        
-        availableQuantity.value = response.data['data']['quantity'] ?? 0;
-      } else {
-        errorMessage.value = 'فشل في جلب تفاصيل المنتج. حاول مرة أخرى.';
-      }
-    } on DioException catch (e) {
-      errorMessage.value = exceptionsHandle(error: e);
-    } catch (e) {
-      errorMessage.value = 'حدث خطأ غير متوقع: $e';
-    } finally {
-      isLoading.value = false;
+    if (response.statusCode == 200) {
+      final data = response.data['data'];
+      productDescription.value = data['description'] ?? 'No description available';
+      productPrice.value = (double.tryParse(data['price']) ?? 0.0).toString();
+      productName.value = data['name'] ?? 'Unknown Product';
+      productImage.value = data['image'] ?? 'assets/logo.jpg';
+      storeName.value = data['name_of_store'] ?? 'Unknown Store';
+      availableQuantity.value = data['quantity'] ?? 0;
+      isFavorite.value = data['favorite'] ?? false;
+    } else {
+      errorMessage.value = 'Failed to fetch product details. Try again.';
     }
+  } on DioException catch (e) {
+    errorMessage.value = exceptionsHandle(error: e);
+  } catch (e) {
+    errorMessage.value = 'Unexpected error occurred: $e';
+  } finally {
+    isLoading.value = false; 
   }
+}
+
 
  
   Future<void> addToCartWithQuantity(
@@ -57,9 +105,9 @@ class DiscribtionControllerImp extends DiscribtionController {
     if (quantity > availableQuantity.value) {
      
       Get.snackbar(
-        "Error",
-        "الكمية المطلوبة غير متوفرة.",
-        snackPosition: SnackPosition.BOTTOM,
+        "snackBar3".tr,
+        "snackBar10".tr,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );

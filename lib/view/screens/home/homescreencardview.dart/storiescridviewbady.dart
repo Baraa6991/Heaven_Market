@@ -45,7 +45,7 @@ class StoriesCridViewBady extends StatelessWidget {
                   storeName,
                   style: Theme.of(context)
                       .textTheme
-                      .headline1!
+                      .displayLarge!
                       .copyWith(fontSize: 25, color: Colors.white),
                   textAlign: TextAlign.center,
                 ),

@@ -23,8 +23,8 @@ class Cardd extends StatelessWidget {
         title: Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            'Card',
-            style: Theme.of(context).textTheme.headline1!.copyWith(
+            'iconNavBar3'.tr,
+            style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   color: Colors.grey[800],
                 ),
           ),
@@ -50,8 +50,9 @@ class Cardd extends StatelessWidget {
                   if (controllerImp.cartItems.isEmpty) {
                     return Center(
                       child: Text(
-                        "No items in the cart",
-                        style: Theme.of(context).textTheme.headline1,
+                        "card".tr,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.displayLarge,
                       ),
                     );
                   }
@@ -92,7 +93,7 @@ class Cardd extends StatelessWidget {
                                   item['productName'],
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline1!
+                                      .displayLarge!
                                       .copyWith(fontSize: 20),
                                 ),
                               ),
@@ -103,7 +104,7 @@ class Cardd extends StatelessWidget {
                                   "\$${item['total_price']}",
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline1!
+                                      .displayLarge!
                                       .copyWith(fontSize: 20),
                                 ),
                               ),
@@ -138,7 +139,7 @@ class Cardd extends StatelessWidget {
 
                                     if (confirm == true) {
                                       await controllerImp.DeletProduct(
-                                          item['id']); 
+                                          item['id']);
                                     }
                                   },
                                 ),
@@ -159,10 +160,10 @@ class Cardd extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Total Price",
+                      "totlePrice".tr,
                       style: Theme.of(context)
                           .textTheme
-                          .headline1!
+                          .displayLarge!
                           .copyWith(fontSize: 20),
                     ),
                     Obx(() {
@@ -170,7 +171,7 @@ class Cardd extends StatelessWidget {
                         "\$${controllerImp.totalPrice.value.toStringAsFixed(2)}",
                         style: Theme.of(context)
                             .textTheme
-                            .headline1!
+                            .displayLarge!
                             .copyWith(fontSize: 20),
                       );
                     }),
@@ -198,10 +199,10 @@ class Cardd extends StatelessWidget {
                             controllerImp.Confirmorder();
                           },
                           child: Text(
-                            "Save",
+                            "save".tr,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline1!
+                                .displayLarge!
                                 .copyWith(fontSize: 30),
                           ),
                         ),

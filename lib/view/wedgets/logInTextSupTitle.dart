@@ -16,7 +16,7 @@ class LogInTextSupTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 30),
       child: Text(
         SupTitle.tr,
-        style: Theme.of(context).textTheme.headline1!.copyWith(
+        style: Theme.of(context).textTheme.displayLarge!.copyWith(
               height: 2,
               fontSize: fontSize,
               color: Colors.grey,

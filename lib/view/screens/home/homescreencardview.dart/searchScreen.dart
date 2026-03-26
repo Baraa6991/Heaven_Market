@@ -21,8 +21,8 @@ class SearchScreen extends StatelessWidget {
         title: Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            "Search Screen",
-            style: Theme.of(context).textTheme.headline1!.copyWith(
+            "iconNavBar1".tr,
+            style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   color: Colors.grey[800],
                 ),
           ),
@@ -39,14 +39,14 @@ class SearchScreen extends StatelessWidget {
               },
               decoration: InputDecoration(
                 prefixIcon: Icon(Icons.search),
-                hintText: "Enter product name",
+                hintText: "searsh".tr,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
           ),
-          // عرض النتائج
+         
           Expanded(
             child: GetBuilder<HomePageControllerImp>(
               builder: (controller) {
@@ -60,9 +60,8 @@ class SearchScreen extends StatelessWidget {
                   itemBuilder: (ctx, index) {
                     final product = controller.searchedProducts[index];
 
-                    // تحقق من وجود الحقول الأساسية
-                    final productName =
-                        product['product_name'] ?? 'Unknown Product';
+                    
+                    final productName = product['product_name'] ?? 'Unknown Product';
                     final storeName = product['store_name'] ?? 'Unknown Store';
                     final imageUrl = product['image'] ?? '';
                     final categoryId = product['category']['category_id'] ?? 1;
@@ -122,7 +121,7 @@ class SearchScreen extends StatelessWidget {
                                 productName,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline1!
+                                    .displayLarge!
                                     .copyWith(fontSize: 20),
                               ),
                             ),
@@ -133,7 +132,7 @@ class SearchScreen extends StatelessWidget {
                                 storeName,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline1!
+                                    .displayLarge!
                                     .copyWith(fontSize: 20),
                               ),
                             ),

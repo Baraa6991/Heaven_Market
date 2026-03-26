@@ -33,7 +33,7 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             storeName,
-            style: Theme.of(context).textTheme.headline1!.copyWith(
+            style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   color: Colors.grey[800],
                 ),
           ),
@@ -44,7 +44,7 @@ class ProductsScreen extends GetView<StoriesControllerImp> {
         () {
           if (productsControllerImp.isLoading.value) {
             return Center(
-              child: CircularProgressIndicator(color: Colors.orange),
+              child: Lottie.asset(ImageAssets.loading, width: 250, height: 250),
             );
           }
 

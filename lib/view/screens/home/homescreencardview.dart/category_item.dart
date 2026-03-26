@@ -28,7 +28,8 @@ class CategoryItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(15),
             child: Image.network(
               imageUrl,
-              height: 250,
+              width: 300,
+              height: 200,
               fit: BoxFit.cover,
             ),
           ),
@@ -39,7 +40,7 @@ class CategoryItem extends StatelessWidget {
               title.tr,
               style: Theme.of(context)
                   .textTheme
-                  .headline1!
+                  .displayLarge!
                   .copyWith(fontSize: 25, color: Colors.white),
               textAlign: TextAlign.center,
             ),

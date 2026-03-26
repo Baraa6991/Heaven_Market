@@ -15,7 +15,7 @@ class LogInTextTitle extends StatelessWidget {
       child: Text(
         title.tr,
         style:
-            Theme.of(context).textTheme.headline1!.copyWith(fontSize: 40),
+            Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 40),
         textAlign: TextAlign.center,
       ),
     );

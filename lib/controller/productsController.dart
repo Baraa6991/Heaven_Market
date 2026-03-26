@@ -24,7 +24,7 @@ class ProductsControllerImp extends ProductsController {
   var isLoading = true.obs;
   var errorMessage = ''.obs;
 
-  // جلب المنتجات
+  
  Future<void> fetchProductsByStoreId(int categoryId, int storeId) async {
   isLoading.value = true;
   errorMessage.value = '';
@@ -36,7 +36,7 @@ class ProductsControllerImp extends ProductsController {
       var productsData = response.data['data'];
       if (productsData != null) {
         products.value = List<Map<String, dynamic>>.from(productsData);
-        print('Fetched products: $products');
+       
       } else {
         errorMessage.value = 'لا توجد منتجات.';
       }
@@ -51,23 +51,20 @@ class ProductsControllerImp extends ProductsController {
     isLoading.value = false;
   }
 }
-
-
-  // دالة البحث عن المنتجات
   List<Map<String, dynamic>> searchProducts(String query) {
-  print('Searching for: $query');
+ 
   var filteredProducts = products.where((product) {
-    // استخدام trim() لإزالة المسافات الزائدة من النص
+    
     String productName = product['name'].toLowerCase().trim();
     bool match = productName.contains(query.toLowerCase().trim());
-    print('Checking product: $productName | Match: $match');
+   
     return match;
   }).toList();
-  print('Filtered products: $filteredProducts');
+
   return filteredProducts;
 }
 
-  // الانتقال إلى شاشة الوصف
+  
   @override
   goToDiscribtion({
     required String productName,

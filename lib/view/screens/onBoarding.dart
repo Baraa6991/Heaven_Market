@@ -27,7 +27,7 @@ class OnBoarding extends GetView<OnBoardingControllerImp> {
                   DotController(),
                   SizedBox(height: 40),
                   onBoardingButton(
-                      title: 'OnBoarding Button 1'.tr, color: Colors.blue, () {
+                      title: 'OnBoarding Button 1'.tr, color: Colors.orange, () {
                     controller.next();
                   }),
                   SizedBox(height: 20),

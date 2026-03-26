@@ -50,70 +50,56 @@ class CardControllerControllerImp extends CardController {
     isLoading.value = true;
 
     try {
-      // التحقق من الكمية المدخلة
       if (quantity > availableQuantity) {
         Get.snackbar(
           "Error",
-          "الكمية المطلوبة غير متوفرة.",
-          snackPosition: SnackPosition.BOTTOM,
+          "snackBar".tr,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
-        return; // إيقاف العملية إذا كانت الكمية غير متوفرة
+        return;
       }
 
-      // التحقق من وجود المنتج بنفس productId و storeId
       final existingItemIndex = cartItems.indexWhere(
         (item) => item['productId'] == productId && item['storeId'] == storeId,
       );
 
       if (existingItemIndex != -1) {
-        // إذا كان المنتج موجودًا بنفس productId و storeId
         Get.snackbar(
           "Notice",
-          "The product is already in the cart.",
+          "snackBar1".tr,
           snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.orange,
           colorText: Colors.white,
         );
       } else {
-        // إذا لم يكن المنتج موجودًا، قم بإضافته
         final response = await Network.postData(
           url: "${Urls.auth}/cart",
           data: {
-            "quantity":
-                quantity.toString(), // تحويل الكمية إلى String إذا لزم الأمر
-            "store_id":
-                storeId.toString(), // تحويل storeId إلى String إذا لزم الأمر
-            "product_id": productId
-                .toString(), // تحويل productId إلى String إذا لزم الأمر
+            "quantity": quantity.toString(),
+            "store_id": storeId.toString(),
+            "product_id": productId.toString(),
           },
         );
 
         if (response.statusCode == 200 && response.data['successful']) {
-          // استخراج البيانات من الاستجابة
           final cartItem = response.data['data'];
           final cartId = cartItem['id'];
           final userId = cartItem['user_id'];
           final storeProductId = cartItem['store_product_id'];
           final quantityStr = cartItem['quantity']?.toString();
-          var totalPriceResponse =
-              cartItem['total_price']; // قيمة total_price هي double أو int
+          var totalPriceResponse = cartItem['total_price'];
 
-          // التأكد من أن totalPriceResponse هو double
           if (totalPriceResponse is int) {
-            totalPriceResponse =
-                totalPriceResponse.toDouble(); // تحويل إلى double إذا كان int
+            totalPriceResponse = totalPriceResponse.toDouble();
           }
 
-          // التأكد من أن quantityStr تحتوي على قيمة صحيحة قبل تحويلها
           int quantity = 0;
           if (quantityStr != null && quantityStr.isNotEmpty) {
-            quantity =
-                int.tryParse(quantityStr) ?? 0; // حاول تحويل القيمة إلى int
+            quantity = int.tryParse(quantityStr) ?? 0;
           }
 
-          // إضافة المنتج إلى الـ cartItems
           cartItems.add({
             "id": cartId,
             "productId": productId,
@@ -123,24 +109,23 @@ class CardControllerControllerImp extends CardController {
             "productImage": productImage,
             "quantity": quantity,
             "productPrice": productPrice,
-            "totalPrice": totalPriceResponse, // إضافة السعر الإجمالي
+            "totalPrice": totalPriceResponse,
           });
 
-          // تحديث إجمالي السعر
-          totalPrice.value = totalPriceResponse; // تعيين القيمة بشكل صحيح الآن
+          totalPrice.value = totalPriceResponse;
 
           Get.snackbar(
-            "Success",
+            "snackBar2".tr,
             response.data['message'],
-            snackPosition: SnackPosition.BOTTOM,
+            snackPosition: SnackPosition.TOP,
             backgroundColor: Colors.green,
             colorText: Colors.white,
           );
         } else {
           Get.snackbar(
-            "Error",
+            "snackBar3".tr,
             response.data['message'] ?? "Failed to add item to cart",
-            snackPosition: SnackPosition.BOTTOM,
+            snackPosition: SnackPosition.TOP,
             backgroundColor: Colors.red,
             colorText: Colors.white,
           );
@@ -149,9 +134,9 @@ class CardControllerControllerImp extends CardController {
     } on DioException catch (e) {
       String errorMessage = exceptionsHandle(error: e);
       Get.snackbar(
-        "Error",
+        "snackBar3".tr,
         errorMessage,
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
@@ -175,9 +160,9 @@ class CardControllerControllerImp extends CardController {
       }
     } catch (e) {
       Get.snackbar(
-        "خطأ",
-        "فشل في التحقق من الكمية",
-        snackPosition: SnackPosition.BOTTOM,
+        "snackBar3".tr,
+        "snackBar4".tr,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
@@ -190,21 +175,21 @@ class CardControllerControllerImp extends CardController {
     final TextEditingController quantityController = TextEditingController();
 
     Get.defaultDialog(
-      title: "تعديل الكمية",
+      title: "Daialog".tr,
       content: Column(
         children: [
           TextField(
             controller: quantityController,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
-              labelText: "الكمية الجديدة",
+              labelText: "Daialog1".tr,
               border: OutlineInputBorder(),
             ),
           ),
         ],
       ),
       textConfirm: "OK",
-      textCancel: "إلغاء",
+      textCancel: "cansel",
       confirmTextColor: Colors.white,
       onConfirm: () async {
         Get.back();
@@ -212,18 +197,17 @@ class CardControllerControllerImp extends CardController {
 
         if (newQuantity == null || newQuantity <= 0) {
           Get.snackbar(
-            "خطأ",
-            "يرجى إدخال كمية صالحة",
-            snackPosition: SnackPosition.BOTTOM,
+            "snackBar3".tr,
+            "snackBar5".tr,
+            snackPosition: SnackPosition.TOP,
             backgroundColor: Colors.red,
             colorText: Colors.white,
           );
           return;
         }
 
-        // استدعاء تابع تعديل الكمية
         await controller.UpDateQuantity(
-          cartId: cartId, // تمرير معرف المنتج فقط
+          cartId: cartId,
           newQuantity: newQuantity,
         );
       },
@@ -232,17 +216,16 @@ class CardControllerControllerImp extends CardController {
 
   @override
   Future<void> UpDateQuantity({
-    required int cartId, // معرف السلة
-    required int newQuantity, // الكمية الجديدة
+    required int cartId,
+    required int newQuantity,
   }) async {
     isLoading.value = true;
 
     try {
-      // إرسال طلب تعديل الكمية إلى السيرفر
       final updateResponse = await Network.putData(
-        url: "${Urls.auth}/cart/$cartId", // الرابط مع معرف المنتج
+        url: "${Urls.auth}/cart/$cartId",
         data: {
-          "quantity": newQuantity, // الكمية الجديدة
+          "quantity": newQuantity,
         },
       );
 
@@ -251,7 +234,6 @@ class CardControllerControllerImp extends CardController {
         final updatedCartItem =
             updateResponse.data['data']['updated_cart_item'];
 
-        // تحديث السلة المحلية
         int index = cartItems.indexWhere(
           (item) => item['id'] == cartId,
         );
@@ -261,29 +243,28 @@ class CardControllerControllerImp extends CardController {
           cartItems[index]['total_price'] = updatedCartItem['total_price'];
         }
 
-        // تحديث السعر الإجمالي
         updateTotalPrice();
 
         Get.snackbar(
-          "تم التعديل",
-          "تم تحديث الكمية بنجاح",
-          snackPosition: SnackPosition.BOTTOM,
+          "snackBar2".tr,
+          "snackBar6".tr,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.green,
           colorText: Colors.white,
         );
       } else {
         Get.snackbar(
-          "خطأ",
+          "snackBar3".tr,
           updateResponse.data['message'] ?? "فشل في تحديث الكمية",
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
       }
     } catch (e) {
       Get.snackbar(
-        "خطأ",
-        "حدث خطأ أثناء تحديث الكمية: ${e.toString()}",
+        "snackBar3".tr,
+        "حدث خطأ أثناء تحديث الكمية: ",
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Colors.red,
         colorText: Colors.white,
@@ -298,42 +279,36 @@ class CardControllerControllerImp extends CardController {
     isLoading.value = true;
 
     try {
-      // إرسال طلب الحذف باستخدام id الخاص بالسلة
       final response = await Network.deleteData(
-        url: "${Urls.auth}/cart/$cartId", // استخدام id الخاص بالسلة
+        url: "${Urls.auth}/cart/$cartId",
       );
 
       if (response.statusCode == 200 && response.data['successful']) {
-        // إزالة العنصر من القائمة المحلية بناءً على id
         cartItems.removeWhere((item) => item['id'] == cartId);
 
-        // تحديث إجمالي السعر
         updateTotalPrice();
 
-        // إظهار رسالة نجاح
         Get.snackbar(
-          "Success",
-          "Product removed from the cart",
-          snackPosition: SnackPosition.BOTTOM,
+          "snackBar2".tr,
+          "snackBar7".tr,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.green,
           colorText: Colors.white,
         );
       } else {
-        // إظهار رسالة خطأ في حال فشل الحذف
         Get.snackbar(
-          "Error",
+          "snackBar3".tr,
           response.data['message'] ?? "Failed to remove item from cart",
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
       }
     } catch (e) {
-      // معالجة الأخطاء غير المتوقعة
       Get.snackbar(
-        "Error",
-        "An error occurred: ${e.toString()}",
-        snackPosition: SnackPosition.BOTTOM,
+        "snackBar3".tr,
+        "An error occurred",
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
@@ -360,7 +335,6 @@ class CardControllerControllerImp extends CardController {
         final data = response.data;
 
         if (data['successful'] == true) {
-          // استخراج المنتجات
           final productList = data['data'][0] as List;
           cartItems.value = productList.map((product) {
             return {
@@ -377,15 +351,11 @@ class CardControllerControllerImp extends CardController {
           final total = data['data'][1]['total_price'];
           totalPrice.value = total;
         } else {
-          Get.snackbar("Error", "Failed to fetch cart data");
+          Get.snackbar("snackBar3".tr, "snackBar8".tr);
         }
       } else {
-        Get.snackbar("Error", "API Error: ${response.statusCode}");
+        Get.snackbar("snackBar3".tr, "API Error: ${response.statusCode}");
       }
-    } catch (e) {
-      // في حال حدوث خطأ
-      String errorMessage = exceptionsHandle(error: e as DioException);
-      Get.snackbar("Error", "Failed to fetch data: $errorMessage");
     } finally {
       isLoading.value = false;
     }
@@ -397,7 +367,6 @@ class CardControllerControllerImp extends CardController {
     update();
 
     try {
-      // إرسال طلب تأكيد الطلب
       final response = await Network.postData(
         url: "${Urls.auth}/order",
         data: {
@@ -411,36 +380,32 @@ class CardControllerControllerImp extends CardController {
       );
 
       if (response.statusCode == 200 && response.data['successful']) {
-        // إظهار رسالة نجاح
         Get.snackbar(
-          "Order Confirmed",
+          "snackBar9".tr,
           response.data['message'],
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.green,
           colorText: Colors.white,
         );
 
-        // مسح السلة محليًا
         cartItems.clear();
         totalPrice.value = 0.0;
         update();
       } else {
-        // إظهار رسالة خطأ في حال فشل الطلب
         Get.snackbar(
-          "Error",
+          "snackBar3".tr,
           response.data['message'] ?? "Failed to confirm order",
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
       }
     } on DioException catch (e) {
-      // معالجة الأخطاء
       String errorMessage = exceptionsHandle(error: e);
       Get.snackbar(
-        "Error",
+        "snackBar3".tr,
         errorMessage,
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
@@ -466,22 +431,13 @@ class CardControllerControllerImp extends CardController {
         }).toList();
       } else {
         Get.snackbar(
-          "Error",
+          "snackBar3".tr,
           response.data['message'] ?? "Failed to fetch orders.",
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
       }
-    } catch (error) {
-      print("Error: $error");
-      Get.snackbar(
-        "Error",
-        "An error occurred: ${error.toString()}",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
     } finally {
       isLoading.value = false;
     }
